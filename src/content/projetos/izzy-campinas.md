@@ -9,8 +9,8 @@ localizacao: "Campinas/SP"
 stats:
   - { label: "Área do terreno", valor: "661,25 m²" }
   - { label: "Área total construída", valor: "2.635,76 m²" }
-imagem: "../../assets/projetos/izzy-campinas.jpg"
-imagemAlt: "Fachada do edifício Izzy Campinas, em Campinas, com base de tijolo aparente e palmeiras"
+imagem: "../../assets/projetos/izzy-campinas.webp"
+imagemAlt: "Render do Izzy Campinas visto da esquina: torre residencial com base em tons terrosos, entre árvores"
 descricao: "O Izzy chega a Campinas para traduzir um novo jeito de morar: prático, moderno e conectado ao ritmo de uma das cidades que mais crescem no interior de São Paulo."
 ordem: 3
 ---

@@ -1,8 +1,8 @@
 name: Deploy GitHub Pages
 
 on:
-  # Deploy manual apenas: o site é publicado pelo branch de trabalho
-  # (claude/claude-md-briefing-9og1ab), que contém o conteúdo mais recente.
+  push:
+    branches: [claude/claude-md-briefing-wra9g0]
   workflow_dispatch:
 
 permissions:
@@ -22,8 +22,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Build no domínio oficial (www.grupo4m.com); public/CNAME informa o
-      # domínio ao GitHub Pages.
+      # Build no domínio oficial (www.grupo4m.com) — site/base do astro.config;
+      # public/CNAME diz ao GitHub Pages que o domínio pertence a este site.
       - run: npx astro build
       - name: Publica o build na branch gh-pages
         run: |
