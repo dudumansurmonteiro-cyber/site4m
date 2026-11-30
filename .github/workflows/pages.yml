@@ -1,5 +1,25 @@
 name: Deploy GitHub Pages
 
+# ============================================================================
+# MODO ATUAL: PREVIEW em https://dudumansurmonteiro-cyber.github.io/site4m/
+#
+# Enquanto o DNS do grupo4m.com NÃO apontar para o GitHub Pages, o site só é
+# visível neste endereço de preview. Para isso é obrigatório:
+#   1. buildar com --base "/site4m" (abaixo);
+#   2. NÃO existir arquivo CNAME — nem em public/, nem criado à mão na branch
+#      gh-pages. Com CNAME, o GitHub redireciona o preview para
+#      www.grupo4m.com, que hoje ainda mostra o site antigo (WordPress), e o
+#      site novo fica sem nenhum endereço visível.
+#
+# Quando o DNS estiver apontando (A do apex -> IPs do GitHub Pages, CNAME do
+# www -> dudumansurmonteiro-cyber.github.io), trocar para o MODO DOMÍNIO:
+#   - build: `npx astro build` (sem --site/--base; usa o astro.config.mjs);
+#   - recriar public/CNAME com o conteúdo "www.grupo4m.com".
+#
+# Esta branch (claude/claude-md-briefing-wra9g0) é a branch padrão do repo e a
+# única fonte de publicação. Outras branches não devem rodar este workflow.
+# ============================================================================
+
 on:
   push:
     branches: [claude/claude-md-briefing-wra9g0]
@@ -22,9 +42,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Build no domínio oficial (www.grupo4m.com) — site/base do astro.config;
-      # public/CNAME diz ao GitHub Pages que o domínio pertence a este site.
-      - run: npx astro build
+      # MODO PREVIEW (ver cabeçalho). No modo domínio: `npx astro build`.
+      - run: npx astro build --site "https://dudumansurmonteiro-cyber.github.io" --base "/site4m"
       - name: Publica o build na branch gh-pages
         run: |
           cd dist
