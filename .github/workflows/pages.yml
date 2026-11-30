@@ -1,20 +1,18 @@
 name: Deploy GitHub Pages
 
 # ============================================================================
-# MODO ATUAL: PREVIEW em https://dudumansurmonteiro-cyber.github.io/site4m/
+# MODO ATUAL: DOMÍNIO — https://www.grupo4m.com
 #
-# Enquanto o DNS do grupo4m.com NÃO apontar para o GitHub Pages, o site só é
-# visível neste endereço de preview. Para isso é obrigatório:
-#   1. buildar com --base "/site4m" (abaixo);
-#   2. NÃO existir arquivo CNAME — nem em public/, nem criado à mão na branch
-#      gh-pages. Com CNAME, o GitHub redireciona o preview para
-#      www.grupo4m.com, que hoje ainda mostra o site antigo (WordPress), e o
-#      site novo fica sem nenhum endereço visível.
+# O DNS do grupo4m.com (GoDaddy) já aponta para o GitHub Pages: registros A
+# do apex -> 185.199.108/109/110/111.153 e CNAME do www ->
+# dudumansurmonteiro-cyber.github.io. Por isso:
+#   - o build é feito na raiz (`npx astro build`, site do astro.config.mjs);
+#   - public/CNAME ("www.grupo4m.com") vai junto em todo deploy e é o que
+#     mantém o domínio personalizado configurado no Pages. Não apagar.
 #
-# Quando o DNS estiver apontando (A do apex -> IPs do GitHub Pages, CNAME do
-# www -> dudumansurmonteiro-cyber.github.io), trocar para o MODO DOMÍNIO:
-#   - build: `npx astro build` (sem --site/--base; usa o astro.config.mjs);
-#   - recriar public/CNAME com o conteúdo "www.grupo4m.com".
+# O endereço de preview (github.io/site4m) deixa de existir: ele redireciona
+# para o domínio. Só voltar ao modo preview (--base "/site4m", sem CNAME) se o
+# DNS deixar de apontar para o GitHub.
 #
 # Esta branch (claude/claude-md-briefing-wra9g0) é a branch padrão do repo e a
 # única fonte de publicação. Outras branches não devem rodar este workflow.
@@ -42,8 +40,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # MODO PREVIEW (ver cabeçalho). No modo domínio: `npx astro build`.
-      - run: npx astro build --site "https://dudumansurmonteiro-cyber.github.io" --base "/site4m"
+      # MODO DOMÍNIO (ver cabeçalho): build na raiz, com public/CNAME.
+      - run: npx astro build
       - name: Publica o build na branch gh-pages
         run: |
           cd dist
